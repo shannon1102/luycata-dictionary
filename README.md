@@ -1,239 +1,100 @@
-# Từ điển Anh–Việt & Cơ sở dữ liệu SQLite
-![Entries](https://img.shields.io/badge/entries-106%2C555-green)
-![Senses](https://img.shields.io/badge/senses-177%2C683-orange)
-![IPA](https://img.shields.io/badge/IPA%20coverage-100%25-green)
-![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)
+# Luycata Dictionary
 
-**Tiếng Việt** | [English](README.en.md)
+Từ điển Anh–Việt mở cho người Việt học tiếng Anh. Phát triển bởi VanSE ([Luycata](https://luycata.lovevibee.cloud)).
 
-**Từ điển Anh–Việt** miễn phí, mã nguồn mở, gồm hai phần: **từ điển trực tuyến** tra cứu nhanh và **cơ sở dữ liệu SQLite** tải về cho lập trình viên. Dữ liệu có 106.555 từ và cụm từ tiếng Anh, 177.683 nghĩa tiếng Việt, câu ví dụ tiếng Anh cho mọi nghĩa và phiên âm IPA cho mọi mục từ.
+Dự án **dựa trên** [english-vietnamese-dictionary](https://github.com/skypediacode/english-vietnamese-dictionary) của Skypedia, vốn dựa trên [MinhQND Dictionary](https://github.com/minhqnd/dictionary), Wiktionary và các nguồn mở khác. Các tác giả đó không tham gia hay bảo trợ dự án này. Ghi công đầy đủ: [ATTRIBUTION.md](ATTRIBUTION.md).
 
-### 🔎 [Mở từ điển online → tudienenvi.vercel.app](https://tudienenvi.vercel.app/)
+Tiếng Việt | [English](README.en.md)
 
-[![Ảnh chụp màn hình từ điển Anh–Việt online với mục từ “record”](.github/assets/screenshot.png)](https://tudienenvi.vercel.app/?q=record)
+## Có gì mới so với bản gốc
 
----
+- **Nghĩa viết mới cho từ thông dụng**, xếp nghĩa hay gặp lên đầu, mỗi nghĩa có câu ví dụ riêng; nhiều câu có bản dịch.
+- **Từ học thuật (AWL)** có thêm câu ví dụ kèm bản dịch và ghi chú cách dùng.
+- **Lọc dữ liệu gốc khi dựng**: bỏ nghĩa trùng, bỏ câu ví dụ sinh theo khuôn, thống nhất mã từ loại.
+- **Ghi nguồn từng nghĩa**: `luycata` là phần viết mới, `upstream` là phần của bản gốc.
 
-## ✨ Từ điển Anh–Việt online
+Số liệu hiện tại nằm trong [stats-luycata.json](stats-luycata.json), do script dựng ghi ra.
 
-Trang web là trang tĩnh được host trên Vercel. Từ điển chạy ngay trên trình duyệt, không cần máy chủ, tài khoản, quảng cáo hay theo dõi người dùng.
+## Chất lượng: điều cần biết
 
-- **Tìm kiếm tức thì, gợi ý khi gõ**: tra từ, cụm động từ và thành ngữ (không phân biệt hoa thường), điều hướng bằng bàn phím.
-- **Mục từ đầy đủ**: phiên âm IPA (ghi UK/US khi dữ liệu có), từ loại, các nghĩa tiếng Việt đánh số và câu ví dụ cho từng nghĩa.
-- **Phát âm** bằng giọng đọc sẵn có của trình duyệt (Web Speech API), có giọng Anh–Anh và Anh–Mỹ nếu thiết bị hỗ trợ.
-- **Liên kết chia sẻ**: mỗi mục từ có URL riêng, ví dụ [`?q=give+up`](https://tudienenvi.vercel.app/?q=give+up).
-- **Gợi ý khi không tìm thấy**: dạng gốc có trong từ điển (vd. *happier → happy*) và các từ gần giống.
-- **Cụm từ liên quan**: các cụm bắt đầu bằng từ đang tra (vd. *give → give up, give in…*).
-- **Giao diện sáng/tối**: theo cài đặt hệ thống, có thể chuyển thủ công.
+Các mục từ mới do **AI soạn nháp**, sau đó kiểm tra bằng script và xem mẫu. **Chưa có người duyệt hết từng mục**, nên vẫn có thể có nghĩa sai hoặc câu dịch chưa tự nhiên. Phần từ bản gốc cũng chưa được dự án này duyệt lại. Nếu thấy lỗi, xin mở issue.
 
-Cách hoạt động: khi build, cơ sở dữ liệu được chia thành các tệp JSON nhỏ đã sắp xếp theo mục từ, kèm một chỉ mục. Trình duyệt chỉ tải chỉ mục và đúng những tệp mà truy vấn cần (thường khoảng 20 KB cho lần tra đầu tiên), không cần máy chủ. Phần lõi tra cứu nằm trong [`core/`](core/README.md) và dùng chung với [skypedia.top/tu-dien](https://skypedia.top/tu-dien). Chi tiết kiến trúc, số liệu đo và cách build: [`web/README.md`](web/README.md).
+## Dựng và kiểm tra
 
-## 📊 Thống kê dữ liệu
-
-| Chỉ số | Số lượng |
-| --- | --- |
-| Mục từ tiếng Anh (`words`) | 106.555 |
-| …trong đó cụm nhiều từ (cụm động từ, thành ngữ, cụm từ) | 10.295 |
-| Định nghĩa tiếng Việt (`definitions`) | 160.139 |
-| Cặp từ–định nghĩa / nghĩa (`word_definitions`) | 177.683 |
-| Câu ví dụ | 177.683 (100% số nghĩa) |
-| Phiên âm IPA (`pronunciations`) | 110.506 (mọi mục từ đều có) |
-| Kích thước tệp | ~42,9 MiB (SQLite 3, UTF-8, page size 4096) |
-
-Đợt làm giàu từ vựng vật lý đại cương tích hợp **2.858 bản ghi theo mục từ, từ loại và nghĩa** thuộc 39 chủ đề. Đợt này bổ sung **1.666 mục từ chính**, **1.880 nghĩa vật lý** và sửa **70 nghĩa hiện có**. Các biến thể chính tả bổ sung thêm **60 mục từ**, **68 nghĩa** và sửa thêm **11 nghĩa**. Xem [báo cáo tích hợp](data/physics/integration_report.md).
-
-> [!TIP]
-> Xem [`stats.md`](stats.md) để biết chi tiết quá trình làm sạch dữ liệu và tối ưu hóa cơ sở dữ liệu.
-
-## 🚀 Tải xuống
-
-- **Tải trực tiếp:** [`dictionary_en_vi.db`](https://github.com/skypediacode/english-vietnamese-dictionary/raw/main/dictionary_en_vi.db) (~42,9 MiB)
-- **Dòng lệnh:**
+Chỉ cần Python 3.10 trở lên, không cài thêm thư viện.
 
 ```bash
-curl -L -o dictionary_en_vi.db \
-  https://github.com/skypediacode/english-vietnamese-dictionary/raw/main/dictionary_en_vi.db
-sqlite3 dictionary_en_vi.db "SELECT COUNT(*) FROM words;"
+python3 scripts/luycata/check.py            # kiểm tra file mục từ
+python3 -m unittest discover -s tests -v    # test
+python3 scripts/luycata/build.py            # dựng vào dist/
 ```
 
-- **Clone repo:** `git clone https://github.com/skypediacode/english-vietnamese-dictionary.git`
+Kết quả trong `dist/` (không commit, dành cho GitHub Releases, phát hành kèm `LICENSE` và `ATTRIBUTION.md`):
 
-## 🗂️ Cấu trúc cơ sở dữ liệu
+| File | Nội dung |
+| --- | --- |
+| `luycata_en_vi.db` | SQLite đầy đủ: mọi nghĩa, nguồn, ghi chú, câu ví dụ thêm |
+| `json/manifest.json`, `json/chunks/*.json` | Bản website Luycata dùng, mỗi từ tối đa 16 nghĩa (nhiều hơn nếu phần viết mới đã vượt số đó) |
 
-DDL đầy đủ kèm chú thích: [`schema.sql`](schema.sql).
+Mức độ phổ biến của từ dùng danh sách GSL và AWL. Hai danh sách này của tác giả khác nên không nằm trong repo; thiếu chúng thì vẫn dựng được, nhưng độ phổ biến chỉ còn mức 0 và 1. Đặt `gsl_families.json` và `awl_families.json` vào `data/luycata/wordlists/` nếu có.
 
-```text
-words ──< word_definitions >── definitions
-  │
-  └──< pronunciations
+Người bảo trì chép mục từ mới từ repo website bằng `scripts/luycata/sync_from.sh <đường dẫn repo website>`.
+
+## Định dạng dữ liệu
+
+### Mục từ biên soạn
+
+`data/luycata/core/*.json`: mỗi từ là danh sách nghĩa `[từ loại, nghĩa, ví dụ, bản dịch ví dụ (tuỳ chọn)]`. `null` là từ cố ý không biên soạn.
+
+```json
+{"cat": [["N", "con mèo", "The cat is asleep.", "Con mèo đang ngủ."]], "Bob": null}
 ```
 
-| Bảng | Cột | Ghi chú |
-| --- | --- | --- |
-| `words` | `id`, `word`, `lang_code` | Mục từ tiếng Anh (`lang_code = 'en'`). Phần lớn viết thường; danh từ riêng giữ chữ hoa (`Monday`, `English`). Chỉ mục duy nhất trên `(word, lang_code)`. |
-| `definitions` | `id`, `definition`, `pos`, `sub_pos`, `definition_lang` | Nội dung định nghĩa tiếng Việt và mã từ loại. |
-| `word_definitions` | `id`, `word_id`, `definition_id`, `example` | Mỗi dòng là một nghĩa; thứ tự `id` là thứ tự nghĩa. `example` là câu ví dụ tiếng Anh. |
-| `pronunciations` | `id`, `word_id`, `ipa`, `region` | Phiên âm IPA. `region` có thể trống (`UK`, `uk`, `BrE`, `US`, `NAmE`, `General-American`, `Received-Pronunciation`, …). |
+`data/luycata/awl/*.json`: `s` là nghĩa như trên, `ex` là câu ví dụ kèm bản dịch, `note` là ghi chú cách dùng.
 
-**Mã từ loại (`definitions.pos`)**: `N` danh từ, `V` động từ, `A` tính từ, `D` phó từ, `E` giới từ, `C` liên từ, `P` đại từ, `O` thán từ, `M` số từ, `Z` phụ tố, `S` cụm từ, `X` khác/viết tắt. Các đợt bổ sung sau dùng thêm nhãn: `idiom`, `phrase`, `name`, `adv`, `noun`, `verb`, `adj`, `abbrev`, `prefix`, `pron`.
+```json
+{"vary": {"s": [["V", "thay đổi", "Prices vary."]], "ex": [["Ages vary.", "Tuổi khác nhau."]], "note": "Danh từ là variation."}}
+```
 
-## 🛠️ Ví dụ truy vấn SQL
+Mã từ loại: `N` danh từ, `V` động từ, `A` tính từ, `D` trạng từ, `P` giới từ, `C` liên từ, `PRON` đại từ, `DET` từ hạn định, `NUM` số từ, `INT` thán từ, `AUX` trợ động từ, `PHR` cụm từ, `IDIOM` thành ngữ, `ABBR` viết tắt, `AFFIX` phụ tố.
 
-<details open>
-<summary><b>1. Tra một từ (các nghĩa theo đúng thứ tự)</b></summary>
+### SQLite
+
+| Bảng | Cột |
+| --- | --- |
+| `entries` | `id`, `key` (chữ thường, để tra), `word`, `ipa`, `commonness` (0–2), `note` |
+| `senses` | `entry_id`, `position`, `pos`, `definition_vi`, `example`, `example_vi`, `source` |
+| `extra_examples` | `entry_id`, `position`, `example`, `example_vi` |
+| `meta` | `key`, `value`: phiên bản dữ liệu, nguồn, giấy phép |
 
 ```sql
-SELECT d.pos, d.definition, wd.example
-FROM words w
-JOIN word_definitions wd ON wd.word_id = w.id
-JOIN definitions d ON d.id = wd.definition_id
-WHERE w.word = 'hello'
-ORDER BY wd.id;
+SELECT s.pos, s.definition_vi, s.example, s.source
+FROM entries e JOIN senses s ON s.entry_id = e.id
+WHERE e.key = 'run' ORDER BY s.position;
 ```
 
-</details>
+### JSON
 
-<details>
-<summary><b>2. Phiên âm của một từ</b></summary>
+Chia file theo chữ cái đầu, `0.json` cho phần còn lại. Mỗi file: `{"v": 2, "e": {"run": {"w": "run", "ipa": "…", "c": 2, "s": [["V", "chạy", "…"]]}}}`. `ipa` và `c` có thể vắng mặt; từ loại là `null` khi nguồn không rõ.
 
-```sql
-SELECT p.ipa, p.region
-FROM words w
-JOIN pronunciations p ON p.word_id = w.id
-WHERE w.word = 'computer';
-```
+## Các phần giữ nguyên từ bản gốc
 
-</details>
+- `dictionary_en_vi.db`: dữ liệu nền, **không sửa**. Cấu trúc ở [schema.sql](schema.sql), số liệu ở [stats.md](stats.md).
+- [`web/`](web/README.md) và [`core/`](core/README.md): trang tra cứu của Skypedia, vẫn chạy được trên máy và chỉ đọc dữ liệu nền, chưa có phần viết mới. Các địa chỉ web ghi trong đó là của Skypedia, không phải của Luycata.
 
-<details>
-<summary><b>3. Tìm theo tiền tố / autocomplete (dùng chỉ mục)</b></summary>
+## Lộ trình
 
-```sql
--- Điều kiện khoảng dùng được idx_words_unique; LIKE 'un%' sẽ quét toàn bảng
--- vì LIKE không phân biệt hoa thường còn chỉ mục thì có.
-SELECT word
-FROM words
-WHERE word >= 'un' AND word < 'uo'
-ORDER BY word
-LIMIT 20;
-```
+1. Trạng thái duyệt cho từng mục: nháp, đã kiểm tra, đã có người duyệt.
+2. Kết hợp từ (collocation) cho từ thông dụng.
+3. Trình độ CEFR, chỉ từ nguồn có giấy phép phù hợp hoặc tự đánh giá.
+4. Lỗi người Việt hay mắc cho nhiều từ hơn.
 
-</details>
+## Đóng góp và giấy phép
 
-<details>
-<summary><b>4. Tra không phân biệt hoa thường</b></summary>
+Cách sửa nghĩa, thêm từ: [CONTRIBUTING.md](CONTRIBUTING.md). Lịch sử thay đổi: [CHANGELOG.md](CHANGELOG.md).
 
-```sql
-SELECT id, word FROM words WHERE word = 'monday' COLLATE NOCASE;
--- trả về cả "monday" và "Monday"
-```
+Toàn bộ repo theo [CC BY-SA 4.0](LICENSE): được dùng lại, kể cả thương mại, nếu ghi công, nêu rõ thay đổi và giữ cùng giấy phép cho bản phái sinh.
 
-</details>
+## English
 
-<details>
-<summary><b>5. Tìm trong nội dung định nghĩa tiếng Việt</b></summary>
-
-```sql
-SELECT w.word, d.definition
-FROM words w
-JOIN word_definitions wd ON wd.word_id = w.id
-JOIN definitions d ON d.id = wd.definition_id
-WHERE d.definition LIKE '%động vật%'
-LIMIT 10;
-```
-
-</details>
-
-<details>
-<summary><b>6. Cụm động từ và thành ngữ bắt đầu bằng một từ</b></summary>
-
-```sql
-SELECT word FROM words
-WHERE word >= 'give ' AND word < 'give!'
-ORDER BY word;
--- give a hand, give away, give back, give in, give up, …
-```
-
-</details>
-
-## 👩‍💻 Tích hợp vào ứng dụng
-
-**Python** (thư viện chuẩn):
-
-```python
-import sqlite3
-
-con = sqlite3.connect("file:dictionary_en_vi.db?mode=ro", uri=True)
-
-def lookup(word):
-    return con.execute(
-        """SELECT d.pos, d.definition, wd.example
-           FROM words w
-           JOIN word_definitions wd ON wd.word_id = w.id
-           JOIN definitions d ON d.id = wd.definition_id
-           WHERE w.word = ? ORDER BY wd.id""",
-        (word,),
-    ).fetchall()
-
-print(lookup("beautiful"))
-# [('A', 'Đẹp; hay.', 'That is a beautiful sunset over the lake.'), ...]
-```
-
-**Node.js** ([better-sqlite3](https://github.com/WiseLibs/better-sqlite3)):
-
-```js
-import Database from 'better-sqlite3';
-
-const db = new Database('dictionary_en_vi.db', { readonly: true });
-const senses = db.prepare(`
-  SELECT d.pos, d.definition, wd.example
-  FROM words w
-  JOIN word_definitions wd ON wd.word_id = w.id
-  JOIN definitions d ON d.id = wd.definition_id
-  WHERE w.word = ? ORDER BY wd.id`);
-
-console.log(senses.all('give up'));
-```
-
-**Ứng dụng di động / bộ nhớ chỉ đọc:** tệp đang ở chế độ journal WAL của SQLite. Nếu đóng gói trong assets chỉ đọc của ứng dụng, hãy chuyển một lần bằng `sqlite3 dictionary_en_vi.db "PRAGMA journal_mode=DELETE;"` (hoặc sao chép sang bộ nhớ ghi được trước khi mở).
-
-## 💻 Trường hợp sử dụng
-
-- 📖 **Từ điển**: ứng dụng và website từ điển online hoặc offline.
-- 🎓 **Công cụ học tiếng Anh**: flashcard, lặp lại ngắt quãng (SRS), trắc nghiệm.
-- 🤖 **NLP & AI**: từ vựng song ngữ, dữ liệu đánh giá, thử nghiệm dịch máy.
-- 👨‍💻 **Tích hợp phần mềm**: plugin trình soạn thảo, extension trình duyệt, script tự động.
-
-## 📚 Nguồn dữ liệu & ghi công
-
-Dự án được xây dựng dựa trên bản gốc **[Từ điển MinhQND](https://github.com/minhqnd/dictionary)** (CC BY-SA 4.0), với các cải tiến:
-
-- Bổ sung và nâng cấp câu ví dụ thân thiện với người học (độ bao phủ 100%, nâng cấp 18.636 ví dụ dạng mảnh thành câu hoàn chỉnh chứa chính xác mục từ).
-- Chuẩn hóa và bổ sung phiên âm IPA.
-- Dùng **[OVDP](https://sourceforge.net/projects/ovdp/)** để sửa hơn 15.000 mục từ tiếng Anh bị lỗi.
-- Bổ sung hơn 1.350 thành ngữ và hơn 3.000 cụm động từ thông dụng với nghĩa tiếng Việt tự nhiên, ví dụ và phiên âm chuẩn Oxford.
-- Dọn dẹp dữ liệu: loại bỏ từ không hợp lệ và định nghĩa không còn liên kết; điền đầy đủ phiên âm IPA còn thiếu.
-
-**Nguồn tham khảo gốc:** Từ điển MinhQND, Wiktionary, vntk/dictionary, Từ điển Tiếng Việt Hồ Ngọc Đức, WikDict.
-Xem [`ATTRIBUTION.md`](ATTRIBUTION.md) để đọc đầy đủ các giấy phép liên quan.
-
-## ❓ Câu hỏi thường gặp
-
-- **Tôi có thể dùng cho dự án thương mại không?**
-  Có, nếu tuân thủ CC BY-SA 4.0: ghi công (xem `ATTRIBUTION.md`) và chia sẻ dữ liệu phái sinh theo cùng giấy phép.
-- **Định dạng cơ sở dữ liệu là gì?**
-  SQLite 3 tiêu chuẩn, dùng được với mọi thư viện SQLite (Python `sqlite3`, Node.js, Room trên Android, `sqflite` trên Flutter…).
-- **Có tra Việt → Anh được không?**
-  Website hiện chỉ tra mục từ tiếng Anh. Bạn có thể tìm trong nội dung định nghĩa tiếng Việt bằng SQL (ví dụ 5), nhưng chưa có chỉ mục riêng cho tiếng Việt.
-
-## 🤝 Đóng góp
-
-Mọi góp ý sửa nghĩa, câu ví dụ hay phiên âm đều rất đáng quý. Xem [CONTRIBUTING.md](CONTRIBUTING.md) và báo lỗi qua [GitHub Issues](https://github.com/skypediacode/english-vietnamese-dictionary/issues) (có mẫu sẵn cho sửa dữ liệu và lỗi website).
-
-## 📄 Giấy phép & tác giả
-
-Cơ sở dữ liệu và kho mã nguồn được cấp phép theo **[Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)**.
-
-**Tác giả**: [Skypedia](mailto:skypediacode@gmail.com)
-
-**📊 [Thống kê](stats.md) · 📄 [Schema](schema.sql) · 🌐 [Từ điển online](https://tudienenvi.vercel.app/)**
+Luycata Dictionary is an open English–Vietnamese dictionary for Vietnamese learners, developed by VanSE (Luycata) and based on Skypedia's dictionary, whose authors do not endorse it. The new entries were drafted by AI and checked by script and by sampling; people have not reviewed all of them. Licensed under CC BY-SA 4.0. More in [README.en.md](README.en.md).

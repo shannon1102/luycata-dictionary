@@ -1,3 +1,30 @@
+# Luycata Dictionary: ghi công và thay đổi
+
+**Luycata Dictionary** do VanSE (Luycata, https://luycata.lovevibee.cloud) phát triển từ năm 2026. Đây là **bản phái sinh có chỉnh sửa** của [english-vietnamese-dictionary](https://github.com/skypediacode/english-vietnamese-dictionary) do Skypedia tạo ra, phát hành theo cùng giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Skypedia, MinhQND và các tác giả nguồn khác không tham gia, không bảo trợ và không xác nhận dự án này.
+
+## Những gì đã thay đổi so với bản gốc
+
+- Viết mới nghĩa tiếng Việt và câu ví dụ cho từ thông dụng, thêm câu ví dụ có bản dịch và ghi chú cách dùng cho từ học thuật (`data/luycata/`). Phần này do AI soạn nháp, kiểm tra bằng script và xem mẫu, chưa được người duyệt hết.
+- Khi dựng bản phát hành: đặt nghĩa mới lên trước, bỏ nghĩa trùng, bỏ câu ví dụ sinh theo khuôn, chuẩn hoá mã từ loại, xen kẽ từ loại, chọn một phiên âm cho mỗi từ (`scripts/luycata/build.py`).
+- Đổi cấu trúc SQLite của bản phát hành, ghi nguồn cho từng nghĩa (`luycata` hoặc `upstream`), thêm bản JSON.
+- Thêm script kiểm tra, test, và viết lại README, CONTRIBUTING, mẫu báo lỗi.
+
+`dictionary_en_vi.db`, `schema.sql`, `stats.md`, `core/`, `web/`, `data/physics/` và `scripts/database/` là của bản gốc, giữ nguyên.
+
+## Ghi công khi dùng lại
+
+> Luycata Dictionary by VanSE (https://luycata.lovevibee.cloud), based on the English–Vietnamese dictionary by Skypedia (https://github.com/skypediacode/english-vietnamese-dictionary), which is based on the MinhQND Dictionary (https://github.com/minhqnd/dictionary), Wiktionary and other open sources. Modified. Licensed under CC BY-SA 4.0.
+
+Gửi kèm file này khi phân phối lại dữ liệu.
+
+---
+
+Phần dưới đây là nguyên văn ghi công của bản gốc. "This project", "this repository" ở đó chỉ dự án của Skypedia.
+
+---
+
 # Attribution
 
 This database is derived from the **MinhQND Dictionary** project (https://github.com/minhqnd/dictionary), with the primary enhancement being **generated learner-friendly example sentences**.
