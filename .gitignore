@@ -31,3 +31,7 @@ __pycache__/
 .env*
 AGENTS.md
 CLAUDE.md
+
+# Luycata: kết quả dựng (đưa lên GitHub Releases) và danh sách từ của bên thứ ba
+/dist/
+/data/luycata/wordlists/

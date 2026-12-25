@@ -5,6 +5,7 @@ This database and repository are licensed under the Creative Commons Attribution
 IMPORTANT: This repository contains processed data from the MinhQND Dictionary project (https://github.com/minhqnd/dictionary), which itself compiles data from multiple open-source linguistic resources.
 
 **Contributors to this version:**
+- VanSE (Luycata, https://luycata.lovevibee.cloud, 2026) – Luycata Dictionary, a modified version: new senses, examples and usage notes, merge rules and build scripts (see the top of ATTRIBUTION.md)
 - Skypedia (github.com/skypediacode, 2026) – Database processing, example sentences, headword validation, SQLite optimization
 - minhqnd (https://github.com/minhqnd/dictionary) – Original dictionary compilation and structure
 

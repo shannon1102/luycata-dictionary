@@ -10,11 +10,6 @@ body:
       description: The English word or expression, e.g. "give up"
     validations:
       required: true
-  - type: input
-    id: link
-    attributes:
-      label: Link to the entry (optional)
-      placeholder: https://tudienenvi.vercel.app/?q=give+up
   - type: dropdown
     id: field
     attributes:

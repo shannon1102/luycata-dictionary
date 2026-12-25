@@ -1,40 +1,37 @@
-# Contributing
+# Đóng góp cho Luycata Dictionary
 
-Thank you for helping improve the English–Vietnamese dictionary. / Cảm ơn bạn đã góp phần cải thiện từ điển Anh–Việt!
+Cảm ơn bạn đã giúp từ điển tốt hơn. Có thể mở issue để báo lỗi, hoặc gửi pull request.
 
-## Reporting data problems
+## Bản quyền
 
-The quickest way to help is to report wrong or missing data:
+- **Không chép từ từ điển có bản quyền** (Oxford, Cambridge, Longman, Lạc Việt, các trang tra từ...), kể cả khi đã sửa vài chữ hoặc dịch lại câu ví dụ của họ.
+- Chỉ gửi nội dung bạn tự viết hoặc có giấy phép tương thích, và nêu rõ nguồn.
+- Nếu dùng AI để soạn, hãy nói rõ trong pull request và tự đọc lại từng mục.
+- Mọi đóng góp được phát hành theo [CC BY-SA 4.0](LICENSE).
 
-1. Look the word up in the [online dictionary](https://tudienenvi.vercel.app/).
-2. Open a **[Dictionary data correction](https://github.com/skypediacode/english-vietnamese-dictionary/issues/new?template=data-correction.yml)** issue with the headword, the current text and your proposed correction.
+## Báo lỗi dữ liệu
 
-Please give a source for corrections where possible. All contributed data is published under [CC BY-SA 4.0](LICENSE), so only submit text you wrote yourself or that is compatibly licensed. Do not copy from copyrighted dictionaries.
+Mở issue theo mẫu "Dictionary data correction": ghi từ, nội dung hiện tại và đề xuất sửa.
 
-## Changing the database
+## Sửa hoặc thêm mục từ
 
-`dictionary_en_vi.db` is the authoritative data source. If you open a pull request that changes it:
-
-- Keep the existing schema (see [`schema.sql`](schema.sql)) so that existing users' queries keep working.
-- Describe what changed and how (a script in `scripts/database/` is preferred over manual edits).
-- Run `python scripts/database/optimize_dictionaries.py` (integrity check, `ANALYZE`, `VACUUM`).
-- Update the statistics in `README.md`, `README.en.md` and `stats.md` if counts change.
-
-The website rebuilds automatically from the database on every push to `main`. Skypedia (https://skypedia.top/tu-dien) keeps serving the commit it last synchronised; see [`core/README.md`](core/README.md).
-
-## Working on the website
-
-The website lives in [`web/`](web/README.md); search and data building live in [`core/`](core/README.md), which Skypedia also uses:
+1. Sửa trong `data/luycata/core/` hoặc `data/luycata/awl/`. Định dạng ở [README](README.md#định-dạng-dữ-liệu). Mỗi từ chỉ có ở một file.
+2. Muốn sửa nghĩa của một từ chỉ có trong bản gốc thì viết mục mới cho từ đó. **Không sửa `dictionary_en_vi.db`**: đó là dữ liệu nền của Skypedia. Lỗi của dữ liệu nền cũng nên báo cho [bản gốc](https://github.com/skypediacode/english-vietnamese-dictionary).
+3. Chạy trước khi gửi:
 
 ```bash
-cd web
-pnpm install --frozen-lockfile
-pnpm run build:db  # derive the search data from ../dictionary_en_vi.db (Node 22.13+)
-pnpm run build     # build web/dist
-pnpm run dev       # http://localhost:8080/, rebuilds and reloads the page when src/ changes
-pnpm run serve     # http://localhost:8080/
-pnpm run test:core # unit and parity tests of ../core
-pnpm test          # end-to-end checks in headless Chrome
+python3 scripts/luycata/check.py
+python3 -m unittest discover -s tests -v
 ```
 
-Keep it dependency-light: plain HTML, CSS and JavaScript, with no frameworks.
+## Cách viết
+
+- Nghĩa hay gặp nhất đứng đầu. Nghĩa ngắn, tự nhiên, không có dấu chấm ở cuối.
+- Mỗi nghĩa có một câu ví dụ đầy đủ, đời thường, dùng đúng nghĩa đó. Nên kèm bản dịch.
+- Không dùng lại một câu ví dụ cho hai nghĩa của cùng một từ; tránh dùng chung giữa hai từ.
+
+## Sửa script
+
+Quy tắc gộp trong `scripts/luycata/build.py` phải khớp với script dựng của website Luycata. Chỉ dùng thư viện chuẩn của Python, và giữ kết quả dựng lặp lại được.
+
+`web/` và `core/` là mã của Skypedia, hướng dẫn chạy ở [web/README.md](web/README.md). Cải tiến cho phần này nên gửi về bản gốc.

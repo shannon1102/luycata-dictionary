@@ -1,5 +1,5 @@
 name: Website bug
-description: Something does not work on the online dictionary
+description: Something does not work in the dictionary viewer in web/ (upstream code by Skypedia)
 title: "[Website] "
 labels: ["bug", "website"]
 body:
@@ -14,7 +14,7 @@ body:
     id: url
     attributes:
       label: URL
-      placeholder: https://tudienenvi.vercel.app/?q=...
+      placeholder: http://localhost:8080/?q=...
   - type: input
     id: browser
     attributes:
